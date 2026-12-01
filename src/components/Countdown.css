@@ -1,0 +1,63 @@
+.countdown {
+  position: relative;
+  padding: clamp(36px, 6vw, 78px) 5vw;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #f9f3ed, transparent 72%), var(--champagne);
+  color: var(--wine);
+  border-block: 1px solid var(--line);
+}
+.countdown::before,
+.countdown::after {
+  content: "";
+  position: absolute;
+  inset-inline: 3vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bdad86, transparent);
+}
+.countdown::before {
+  top: 8px;
+}
+.countdown::after {
+  bottom: 8px;
+}
+.countdown h2 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.1;
+  font-style: italic;
+  margin-bottom: clamp(20px, 3vw, 34px);
+}
+.countdown [role="timer"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 22px);
+  max-width: 600px;
+  margin: auto;
+}
+.countdown span {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: clamp(92px, 12vw, 138px);
+  border-radius: 50% 50% 8px 8px / 32% 32% 8px 8px;
+  border: 1px solid #bbaa83;
+  background: linear-gradient(140deg, #f8f1e9, #f2e7db);
+  box-shadow:
+    inset 0 0 0 4px #fffcf3,
+    inset 0 0 0 5px #e4d9bd,
+    0 8px 20px -12px #745f5270;
+}
+.countdown strong {
+  font:
+    500 clamp(2rem, 4.8vw, 4.4rem) / 1 Cormorant,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.countdown small {
+  font:
+    500 clamp(0.66rem, 1vw, 0.81rem) / 1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

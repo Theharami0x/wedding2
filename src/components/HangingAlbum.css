@@ -1,0 +1,261 @@
+.album {
+  background:
+    radial-gradient(ellipse at 14% 45%, #eadbd3, transparent 62%), var(--paper);
+}
+#festivities {
+  background:
+    radial-gradient(ellipse at 80% 50%, var(--blush), transparent 70%), #f6efea;
+}
+.album-stage {
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas: "head note" "rack rack";
+  gap: 22px clamp(24px, 5vw, 96px);
+  padding: 7vh 5vw;
+}
+.album-intro {
+  grid-area: head;
+  align-self: start;
+}
+.sprig {
+  font-size: 2rem;
+  color: #ac7a50;
+}
+.album h2 {
+  color: var(--wine);
+  font-size: clamp(3rem, 5.5vw, 6rem);
+  line-height: 0.96;
+  margin: 8px 0 18px;
+  letter-spacing: -0.055em;
+}
+.album p {
+  line-height: 1.65;
+  text-wrap: pretty;
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+}
+.album-note {
+  grid-area: note;
+  border-top: 1px solid #ba9381;
+  padding-top: 15px;
+  align-self: start;
+  animation: note-in 0.45s ease both;
+}
+.folio {
+  font:
+    0.76rem system-ui,
+    sans-serif;
+  letter-spacing: 0.16em;
+  color: #7b5444;
+}
+.album h3 {
+  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  letter-spacing: -0.04em;
+  color: var(--wine);
+}
+.album-note time {
+  display: block;
+  margin: 3px 0 8px;
+  color: #804b42;
+  font:
+    600 0.84rem/1.45 system-ui,
+    sans-serif;
+}
+@keyframes note-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+}
+.rig {
+  grid-area: rack;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  width: 100%;
+  height: clamp(310px, 40vw, 590px);
+  align-self: center;
+}
+.rail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hanging-print {
+  position: absolute;
+  transform: translateX(-50%);
+  transition: left .65s ease, top .65s ease, width .65s ease, height .65s ease;
+  pointer-events: none;
+}
+.hanging-print .paper {
+  position: absolute;
+  top: 16%;
+  height: 84%;
+  width: 100%;
+  transform: perspective(850px) rotateY(var(--turn));
+  transition: transform .65s ease;
+  outline: 2px solid #faf7ed;
+}
+.hanging-print .paper img {
+  transition: filter .45s ease;
+}
+.hanging-print[data-selected="false"] .paper img {
+  filter: blur(clamp(1px, .14vw, 2px));
+  clip-path: inset(0);
+}
+.rig {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.rig:active {
+  cursor: grabbing;
+}
+.album-note nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 14px;
+}
+.album-note nav span {
+  font: 12px system-ui;
+  letter-spacing: 0.15em;
+}
+.album-note button {
+  border: 1px solid var(--line);
+  color: var(--wine);
+  background: var(--paper);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 21px;
+}
+.album-note button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.caption {
+  animation: caption-in 0.48s ease both;
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+  }
+}
+.strings {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 16%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(35deg, #987747 0 2px, #d4b486 2px 4px);
+}
+.paper {
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+  border: 1px solid #ccb29a;
+  background: #fffbf4;
+  box-shadow:
+    0 16px 30px -15px #5d363a70,
+    0 3px 6px #56342924;
+}
+.paper::before {
+  content: "";
+  width: 11px;
+  height: 16px;
+  border-radius: 4px;
+  border: 2px solid #9d794f;
+  background: linear-gradient(90deg, #ab8459, #f4dba1, #ab8459);
+  position: absolute;
+  top: -8px;
+  z-index: 1;
+}
+.paper::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.paper img {
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+  object-fit: cover;
+}
+.paper figcaption {
+  padding: 8px;
+  text-align: center;
+  font:
+    italic 500 clamp(1.15rem, 2vw, 1.75rem) / 1.2 Cormorant,
+    serif;
+  color: #744c50;
+}
+@media (max-width: 760px) {
+  .album-stage {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "rack" "note";
+    gap: 12px;
+    padding: 24px 4vw;
+  }
+  .album-intro,
+  .album-note {
+    text-align: center;
+  }
+  .sprig {
+    font-size: 1.2rem;
+  }
+  .album h2 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    margin: 2px 0 8px;
+  }
+  .album p {
+    font-size: 1rem;
+    line-height: 1.44;
+  }
+  .rig {
+    height: clamp(270px, 65vw, 470px);
+    width: 100%;
+    justify-self: center;
+  }
+
+  .paper {
+    padding: 3px;
+  }
+  .paper::before {
+    width: 5px;
+    height: 9px;
+    top: -5px;
+    border-width: 1px;
+  }
+  .album-note {
+    padding-top: 7px;
+    min-height: 140px;
+  }
+  .album h3 {
+    font-size: 2.2rem;
+    line-height: 1.06;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-note {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .album-note nav {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album .hanging-print,
+  .album .caption {
+    animation: none;
+    transition: none;
+  }
+}

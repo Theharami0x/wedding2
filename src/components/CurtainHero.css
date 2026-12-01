@@ -1,0 +1,233 @@
+.theatre {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 320px;
+  background: #f1eddc;
+  color: #fff6e6;
+  display: grid;
+  place-items: center;
+}
+.wedding-photo,
+.drapes,
+.fabric {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wedding-photo {
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+.hero-type {
+  position: relative;
+  z-index: 2;
+  width: min(92%, 62rem);
+  text-align: center;
+  color: #fff7ec;
+  text-shadow: 0 1px 2px #311f1a, 0 2px 7px #301c18, 0 3px 14px #30201be0;
+}
+.hero-type .kicker {
+  letter-spacing: .24em;
+  font-size: clamp(.75rem, 1vw, .9rem);
+}
+.hero-type h1 {
+  margin: .17em 0 .14em;
+  font-size: clamp(3.25rem, 9.2vw, 9.4rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+.hero-type h1 i {
+  display: inline-block;
+  vertical-align: .07em;
+  font-size: .59em;
+  color: #ffdeac;
+}
+.line {
+  max-width: 33ch;
+  margin-inline: auto;
+  text-wrap: balance;
+  font: italic 500 clamp(1.35rem, 2.25vw, 2rem)/1.22 Cormorant, Georgia, serif;
+}
+.hero-type time {
+  display: inline-flex;
+  align-items: center;
+  gap: .9em;
+  margin-top: clamp(18px, 2.5vw, 34px);
+  font: 600 clamp(.76rem, 1.05vw, .94rem)/1.5 system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hero-type time::before, .hero-type time::after {
+  content: "";
+  width: clamp(20px, 4vw, 52px);
+  height: 1px;
+  background: #f6dbb6;
+  box-shadow: 0 1px 3px #432c21;
+}
+.drapes {
+  z-index: 3;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  container-type: size;
+  color: #672933;
+}
+.fabric {
+  width: 50.1%;
+  overflow: hidden;
+  background: #8a2535;
+  backface-visibility: hidden;
+}
+.fabric::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100cqw;
+  height: 100cqh;
+  background: linear-gradient(95deg, #940d2018, #b8253520, #620b161c),
+    url("/photos/crimson-velvet.jpg") center / 100% 100% no-repeat;
+
+}
+.left,
+.left::before {
+  left: 0;
+  transform-origin: left top;
+}
+.right {
+  left: auto;
+  right: 0;
+  transform-origin: right top;
+}
+.right::before {
+  right: 0;
+}
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  width: clamp(210px, 25vw, 325px);
+  padding: 30px 16px 32px;
+  border-radius: 48% 48% 12px 12px / 36% 36% 12px 12px;
+  background: linear-gradient(125deg, #fffaf0, #efe2c8);
+  border: 4px double #b99264;
+  outline: 1px solid #ead4ae;
+  outline-offset: 5px;
+  box-shadow:
+    inset 0 0 0 6px #fff9ea,
+    0 12px 36px #354e3b30;
+}
+.flower {
+  font-size: 2rem;
+  color: #917648;
+}
+.seal-title {
+  font:
+    500 clamp(2.6rem, 4vw, 4.1rem) / 0.88 Cormorant,
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.open-label {
+  margin-top: 20px;
+  border-top: 1px solid #ba9370;
+  padding: 9px 5px 0;
+  font:
+    600 0.73rem system-ui,
+    sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+/* A fine woven border travels with the inner edge of each panel. */
+.fabric::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 5px;
+  background: linear-gradient(
+    90deg,
+    #9d8058,
+    #f3dfad 45%,
+    #a48d66 55%,
+    #e5dabe
+  );
+}
+.left::after {
+  right: 0;
+}
+.right::after {
+  left: 0;
+}
+.theatre[data-phase="opening"] .seal {
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
+}
+.theatre[data-phase="opening"] .fabric {
+  animation-duration: 2.65s;
+  animation-delay: .12s;
+  animation-timing-function: cubic-bezier(.42,0,.22,1);
+  animation-fill-mode: both;
+}
+.theatre[data-phase="opening"] .left { animation-name: draw-left; }
+.theatre[data-phase="opening"] .right { animation-name: draw-right; }
+/* The inside edge bows as the velvet gathers, then the hem clears the stage. */
+@keyframes draw-left {
+  0% { transform: none; border-radius: 0; }
+  55% { transform: translateX(-8%) scaleX(.66); border-radius: 0 48% 25% 0 / 0 45% 54% 0; }
+  85% { transform: translateX(-14%) scaleX(.23); }
+  100% { transform: translateX(-30%) scaleX(.12); border-radius: 0 55% 28% 0 / 0 52% 48% 0; }
+}
+@keyframes draw-right {
+  0% { transform: none; border-radius: 0; }
+  55% { transform: translateX(8%) scaleX(.66); border-radius: 48% 0 0 25% / 45% 0 0 54%; }
+  85% { transform: translateX(14%) scaleX(.23); }
+  100% { transform: translateX(30%) scaleX(.12); border-radius: 55% 0 0 28% / 52% 0 0 48%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-type h1 span,
+  .hero-type h1 i {
+    display: inline-block;
+    animation: name-arrival 1.05s cubic-bezier(.19,.8,.25,1) both;
+  }
+  .hero-type h1 span:first-child { --entry-x: -.22em; }
+  .hero-type h1 span:last-child { --entry-x: .22em; animation-delay: .12s; }
+  .hero-type h1 i { animation-delay: .26s; }
+  .hero-type .kicker, .hero-type .line, .hero-type time {
+    animation: detail-arrival .8s ease-out both;
+  }
+  .hero-type .kicker { animation-delay: .4s; }
+  .hero-type .line { animation-delay: .64s; }
+  .hero-type time { animation-delay: .88s; }
+  .hero-type time::before, .hero-type time::after {
+    animation: rule-arrival .65s 1.05s ease-out both;
+  }
+  .hero-type time::before { transform-origin: right; }
+  .hero-type time::after { transform-origin: left; }
+}
+@keyframes name-arrival {
+  from { opacity: 0; transform: translate(var(--entry-x, 0), .18em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes detail-arrival {
+  from { opacity: 0; transform: translateY(.45em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rule-arrival {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theatre[data-phase="opening"] .fabric { animation-duration: .01s; animation-delay: 0s; }
+}
+
+@media (max-width: 760px) {
+  .wedding-photo { object-position: 50% 46%; }
+  .hero-type { width: 94%; }
+  .hero-type h1 { font-size: clamp(3rem, 12vw, 5rem); }
+  .hero-type .line { max-width: 26ch; }
+}

@@ -1,0 +1,52 @@
+.venue {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  padding: clamp(48px, 8vw, 115px) 8vw;
+  background: var(--champagne);
+  color: var(--wine);
+}
+.venue img {
+  width: 100%;
+  height: clamp(240px, 36vw, 495px);
+  object-fit: cover;
+  border-radius: 47% 47% 0 0 / 29% 29% 0 0;
+  border: 4px solid #fffbef;
+  outline: 1px solid #c4a17e;
+}
+.venue figcaption {
+  padding: 8px 0;
+  font:
+    italic 0.85rem Georgia,
+    serif;
+  color: #695956;
+}
+.venue .kicker {
+  color: #725d50;
+}
+.venue h2 {
+  font-size: clamp(3.4rem, 6.6vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  margin: 16px 0;
+}
+.venue time {
+  display: block;
+  margin: 8px 0 27px;
+}
+.venue a {
+  display: inline-block;
+  text-decoration: none;
+  color: #52363e;
+  background: #e6cfc9;
+  padding: 13px 24px;
+  border-radius: 2px;
+}
+@media (max-width: 680px) {
+  .venue {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 25px;
+  }
+}
