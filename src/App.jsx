@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Analytics } from "@vercel/analytics/next"
 import CurtainHero from "./components/CurtainHero";
 import Countdown from "./components/Countdown";
 import HangingAlbum from "./components/HangingAlbum";
@@ -20,7 +19,6 @@ export default function App() {
           <HangingAlbum collection={story} id="story" />
           <HangingAlbum collection={festivities} id="festivities" />
           <Venue />
-          <Analytics/>
         </>
       )}
     </main>
